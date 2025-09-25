@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@700&family=Charmonman:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* ทำให้หน้าเว็บสูงเต็มจอ */
+    background-color: #ffe6f2; /* สีชมพูอ่อนๆ น่ารักๆ */
+    font-family: 'Kanit', sans-serif; /* ใช้ฟอนต์ Kanit เป็นตัวอย่าง */
+    color: #4a004a; /* สีตัวอักษรม่วงเข้ม */
+    text-align: center;
+    overflow: hidden; /* ป้องกัน scrollbar กรณีมี animation ล้นจอ */
+}
+
+.message-container {
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.7); /* พื้นหลังข้อความกึ่งโปร่งใส */
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 2s ease-out; /* แอนิเมชันตอนโหลดหน้าเว็บ */
+}
+
+.line1 {
+    font-family: 'Outfit', cursive; /* หรือเลือกฟอนต์ที่ดูหรู/น่ารักกว่านี้ */
+    font-size: 5em; /* ตัวใหญ่มาก */
+    color: #d11e40; /* สีแดงเข้ม */
+    margin-bottom: 0.2em; /* ระยะห่างระหว่างบรรทัด */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    line-height: 1; /* กำหนด line height ให้ชิดขึ้น */
+}
+
+.line2 {
+    font-family:'Outfit', cursive; /* ฟอนต์เดียวกับข้างบน หรือเปลี่ยนได้ */
+    font-size: 3em; /* ตัวใหญ่รองลงมา */
+    color: #ff3366; /* สีชมพูอมแดง */
+    margin-top: 0;
+    margin-bottom: 0.5em;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    line-height: 1;
+}
+
+.heart-wrapper {
+    position: relative;
+    width: 200px; /* ขนาดของหัวใจ */
+    height: 200px;
+    margin: 30px auto; /* จัดกึ่งกลางและมีระยะห่าง */
+    display: flex; /* ทำให้เนื้อหาในหัวใจอยู่ตรงกลาง */
+    justify-content: center;
+    align-items: center;
+}
+
+.heart {
+    font-size: 10em; /* ขนาดไอคอนหัวใจ */
+    color: #e91e63; /* สีชมพูเข้มของหัวใจ */
+    position: absolute; /* ให้ chup chup อยู่ตรงกลางได้ง่าย */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.chup-chup-text {
+    position: absolute;
+    font-family: 'Kanit', sans-serif; /* หรือฟอนต์อื่น */
+    font-size: 0.7em; /* ขนาดตัวอักษร chup chup */
+    color: rgb(255, 0, 221); /* สีขาวตัดกับสีหัวใจ */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    z-index: 1; /* ให้คำว่า chup chup อยู่เหนือหัวใจ */
+}
+
+/* Animation หัวใจเต้น */
+.animated-heart {
+    animation: heartBeat 1.5s infinite; /* แอนิเมชันชื่อ heartBeat วนไปเรื่อยๆ 1.5 วินาทีต่อรอบ */
+    transform-origin: center; /* จุดหมุนอยู่กลาง */
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.05); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.05); }
+    60% { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+/* Animation ตอนโหลดหน้าเว็บ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* สำหรับปุ่มเซอร์ไพรส์ (ถ้าใช้) */
+.surprise-button {
+    background-color: #6a0dad;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color 0.3s ease;
+}
+
+.surprise-button:hover {
+    background-color: #4b0082;
+}
+
+/* ปรับขนาดสำหรับหน้าจอมือถือ */
+@media (max-width: 768px) {
+    .line1 {
+        font-size: 3em;
+    }
+    .line2 {
+        font-size: 2em;
+    }
+    .heart {
+        font-size: 7em;
+    }
+    .chup-chup-text {
+        font-size: 1.2em;
+    }
+    .message-container {
+        padding: 15px;
+    }
+}
